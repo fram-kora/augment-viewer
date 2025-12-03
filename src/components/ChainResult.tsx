@@ -25,37 +25,39 @@ export const ChainResult = ({ selected, augments, onClose }: Props) => {
       style={{
         background: "#111827",
         color: "#e5e7eb",
-        borderRadius: 8,
-        padding: 8,
-        minWidth: 220,
-        maxWidth: 280,
-        maxHeight: 260,
+        borderRadius: 10,
+        padding: 14,
+        minWidth: 260, 
+        maxWidth: "min(340px, 90vw)",
+        maxHeight: 300,
         overflowY: "auto",
         boxShadow: "0 8px 20px rgba(0,0,0,0.45)",
-        fontSize: 12,
+        fontSize: 13,
       }}
-      onClick={(e) => e.stopPropagation()} // 親へのクリックバブリング防止
+      onClick={(e) => e.stopPropagation()}
     >
       {/* ヘッダー */}
       <div
         style={{
           display: "flex",
           alignItems: "center",
-          marginBottom: 6,
+          marginBottom: 10,
         }}
       >
         <img
           src={selected.icon}
           style={{
-            width: 28,
-            height: 28,
-            borderRadius: 4,
-            marginRight: 6,
+            width: 36,
+            height: 36,
+            borderRadius: 6,
+            marginRight: 8,
           }}
         />
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 11, opacity: 0.7 }}>選択中</div>
-          <div style={{ fontWeight: "bold" }}>{selected.name}</div>
+          <div style={{ fontSize: 12, opacity: 0.7 }}>選択中</div>
+          <div style={{ fontWeight: "bold", fontSize: 14 }}>
+            {selected.name}
+          </div>
         </div>
         <button
           onClick={onClose}
@@ -63,10 +65,10 @@ export const ChainResult = ({ selected, augments, onClose }: Props) => {
             border: "none",
             background: "transparent",
             color: "#9ca3af",
-            fontSize: 25,
+            fontSize: 26,
             cursor: "pointer",
             padding: 0,
-            marginRight: "10px",
+            marginRight: "4px",
           }}
         >
           ×
@@ -78,22 +80,23 @@ export const ChainResult = ({ selected, augments, onClose }: Props) => {
       ) : (
         <>
           {groups.map((group) => (
-            <div key={group.key} style={{ marginBottom: 8 }}>
+            <div key={group.key} style={{ marginBottom: 10 }}>
               <div
                 style={{
                   fontWeight: "bold",
-                  fontSize: 11,
-                  marginBottom: 4,
-                  opacity: 0.8,
+                  fontSize: 12,
+                  marginBottom: 6,
+                  opacity: 0.85,
                 }}
               >
-                {group.key} チェーン
+                {group.key}
               </div>
+
               <div
                 style={{
                   display: "flex",
                   flexWrap: "wrap",
-                  gap: 4,
+                  gap: 6,
                 }}
               >
                 {group.list.map((a) => (
@@ -102,9 +105,9 @@ export const ChainResult = ({ selected, augments, onClose }: Props) => {
                     src={a.icon}
                     title={a.name}
                     style={{
-                      width: 34,
-                      height: 34,
-                      borderRadius: 4,
+                      width: 40,
+                      height: 40,
+                      borderRadius: 6,
                       border: "1px solid #4b5563",
                     }}
                   />

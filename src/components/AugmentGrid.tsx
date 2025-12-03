@@ -14,6 +14,10 @@ export const AugmentGrid = ({
   onSelect,
   onClose,
 }: Props) => {
+  // 画面幅でモバイルかどうか簡易判定
+  const isMobile =
+    typeof window !== "undefined" && window.innerWidth <= 600;
+
   return (
     <div
       style={{
@@ -22,73 +26,91 @@ export const AugmentGrid = ({
         gap: "10px",
       }}
     >
-     {augments.map((a) => {
+      {augments.map((a) => {
         const isSelected = selected && selected.id === a.id;
 
         return (
-            <div
+          <div
             key={a.id}
             style={{
-                position: "relative",
-                textAlign: "center",        // ← ラベルを中央揃え
-                width: 60,                  // ← レイアウトを整える
+              position: "relative",
+              textAlign: "center", // ラベル中央揃え
+              width: 60, // レイアウトを整える
             }}
-            >
+          >
             <div style={{ marginBottom: 4 }}>
-                <img
+              <img
                 src={a.icon}
                 title={a.name}
                 onClick={() => {
-                    if (isSelected) {
+                  if (isSelected) {
                     onClose();
-                    } else {
+                  } else {
                     onSelect(a);
-                    }
+                  }
                 }}
                 style={{
-                    width: 60,
-                    height: 60,
-                    cursor: "pointer",
-                    borderRadius: 6,
-                    border: isSelected
+                  width: 60,
+                  height: 60,
+                  cursor: "pointer",
+                  borderRadius: 6,
+                  border: isSelected
                     ? "2px solid #f59e0b"
                     : "2px solid transparent",
                 }}
-                />
+              />
             </div>
 
-            {/* 🔽 ラベル（アイコン名）を追加 */}
+            {/* 🔽 ラベル（アイコン名） */}
             <div
-                style={{
+              style={{
                 fontSize: 10,
-                color: "#000000ff",
+                color: "#ffffffff",
                 lineHeight: "1.1",
-                }}
+              }}
             >
-                {a.name}
+              {a.name}
             </div>
 
             {/* 🔽 選択されていたらポップアップ表示 */}
-            {isSelected && (
+            {isSelected &&
+              (isMobile ? (
+                // 📱 モバイル：画面中央に固定表示
                 <div
-                style={{
-                    position: "absolute",
-                    top: 80, // 画像 + テキストの下に出す
+                  style={{
+                    position: "fixed",
+                    top: "50%",
                     left: "50%",
-                    transform: "translateX(-50%)",
-                    zIndex: 10,
-                }}
+                    transform: "translate(-50%, -50%)",
+                    zIndex: 9999,
+                  }}
                 >
-                <ChainResult
+                  <ChainResult
                     selected={a}
                     augments={augments}
                     onClose={onClose}
-                />
+                  />
                 </div>
-            )}
-            </div>
+              ) : (
+                // 🖥 PC：アイコンの下、その場に表示
+                <div
+                  style={{
+                    position: "absolute",
+                    top: 80, // 画像 + テキストの下に出す
+                    left: 0,
+                    zIndex: 10,
+                  }}
+                >
+                  <ChainResult
+                    selected={a}
+                    augments={augments}
+                    onClose={onClose}
+                  />
+                </div>
+              ))}
+          </div>
         );
-     })}
+      })}
     </div>
   );
 };
