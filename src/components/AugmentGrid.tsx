@@ -14,10 +14,6 @@ export const AugmentGrid = ({
   onSelect,
   onClose,
 }: Props) => {
-  // 画面幅でモバイルかどうか簡易判定
-  const isMobile =
-    typeof window !== "undefined" && window.innerWidth <= 600;
-
   return (
     <div
       style={{
@@ -34,8 +30,8 @@ export const AugmentGrid = ({
             key={a.id}
             style={{
               position: "relative",
-              textAlign: "center", // ラベル中央揃え
-              width: 60, // レイアウトを整える
+              textAlign: "center",
+              width: 60,
             }}
           >
             <div style={{ marginBottom: 4 }}>
@@ -61,7 +57,7 @@ export const AugmentGrid = ({
               />
             </div>
 
-            {/* 🔽 ラベル（アイコン名） */}
+            {/* アイコン名 */}
             <div
               style={{
                 fontSize: 10,
@@ -71,46 +67,28 @@ export const AugmentGrid = ({
             >
               {a.name}
             </div>
-
-            {/* 🔽 選択されていたらポップアップ表示 */}
-            {isSelected &&
-              (isMobile ? (
-                // 📱 モバイル：画面中央に固定表示
-                <div
-                  style={{
-                    position: "fixed",
-                    top: "50%",
-                    left: "50%",
-                    transform: "translate(-50%, -50%)",
-                    zIndex: 9999,
-                  }}
-                >
-                  <ChainResult
-                    selected={a}
-                    augments={augments}
-                    onClose={onClose}
-                  />
-                </div>
-              ) : (
-                // 🖥 PC：アイコンの下、その場に表示
-                <div
-                  style={{
-                    position: "absolute",
-                    top: 80, // 画像 + テキストの下に出す
-                    left: 0,
-                    zIndex: 10,
-                  }}
-                >
-                  <ChainResult
-                    selected={a}
-                    augments={augments}
-                    onClose={onClose}
-                  />
-                </div>
-              ))}
           </div>
         );
       })}
+
+      {/* 🔽 選択中ならポップアップ（画面中央固定）を出す */}
+      {selected && (
+        <div
+          style={{
+            position: "fixed",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            zIndex: 9999,
+          }}
+        >
+          <ChainResult
+            selected={selected}
+            augments={augments}
+            onClose={onClose}
+          />
+        </div>
+      )}
     </div>
   );
 };

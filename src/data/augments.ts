@@ -165,7 +165,7 @@ export const AUGMENTS: Augment[] = [
   },
   {
     id: "aug_023",
-    name: "東国の鎖",
+    name: "投獄の鎖",
     chainKeys: [],
     tier: "royal",
     icon: "/icons/icon_023.png",
